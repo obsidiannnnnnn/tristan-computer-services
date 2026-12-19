@@ -5,7 +5,7 @@
    ========================================================== */
 
 /* 1. SETTINGS - EDIT: change the Messenger link here */
-const MESSENGER_URL = "https://m.me/tristan.gan.96";
+const CHAT_USERNAME = "61592182996144";
 
 /* 2. SERVICES LIST - this is the only place you edit service names.
    Add, remove or rename items and the cards, filters and the form dropdown all update.
@@ -84,7 +84,7 @@ $("#orderForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = new FormData(e.target);
   const message =
-    `Hi Tristan Computer Services! I'm ${data.get("name")}. ` +
+    `Good day, Tristan Computer Services! I'm ${data.get("name")}. ` +
     `I'd like to ask about: ${data.get("service")}.\n${data.get("details") || ""}`;
 
   window.open(MESSENGER_URL, "_blank", "noopener");
