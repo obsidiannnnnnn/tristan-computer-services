@@ -1,0 +1,121 @@
+/* ==========================================================
+   style.css - Tristan Computer Services
+   1 Variables  2 Base  3 Header  4 Hero  5 Services
+   6 Rush ID  7 Order form  8 Footer  9 Mobile
+   ========================================================== */
+
+/* 1. VARIABLES - colors come from his Facebook banner. Change them here and the whole site updates. */
+:root {
+  --yellow: #FFD60A;
+  --blue: #1B3FA6;
+  --red: #E3262B;
+  --ink: #14171F;
+  --soft: #FFF3B0;
+  --display: "Anton", Impact, sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+}
+
+/* 2. BASE */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.0625rem/1.6 var(--body); color: var(--ink); background: #fff; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+.section { padding: 4.5rem 0; }
+.sub { margin-top: .5rem; max-width: 55ch; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 20; }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: .8rem 1.4rem; font: 700 1rem var(--body);
+  background: var(--ink); color: #fff; border: 3px solid var(--ink);
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--red); border-color: var(--red); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn--small { padding: .45rem 1rem; }
+
+/* 3. HEADER */
+.site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 5px solid var(--yellow); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; font: 400 1.35rem var(--display); text-decoration: none; }
+.brand__mark { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1rem; }
+.nav { display: flex; align-items: center; gap: 1.5rem; }
+.nav a:not(.btn) { font-weight: 700; text-decoration: none; }
+.nav a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--red); }
+.menu-btn { display: none; font: 700 1rem var(--body); padding: .45rem 1rem; border: 2px solid var(--ink); background: #fff; }
+
+/* 4. HERO */
+.hero { background: var(--yellow); padding: 4rem 0 5rem; overflow: hidden; }
+.hero__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); text-wrap: balance; }
+.lead { margin: 1.25rem 0 1.75rem; max-width: 45ch; font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* The ID card drawing */
+.idcard { position: relative; width: min(340px, 90%); margin-inline: auto; background: #fff; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-4deg); }
+.idcard__top { background: var(--blue); color: #fff; font: 400 1.1rem var(--display); padding: .6rem 1rem; }
+.idcard__body { display: flex; gap: 1rem; padding: 1.25rem 1rem 1.5rem; }
+.idcard__photo { width: 96px; height: 120px; background: #d9d9d9; border: 3px solid var(--ink); }
+.idcard__lines { flex: 1; display: grid; align-content: start; gap: .7rem; padding-top: .4rem; }
+.idcard__lines span { height: 12px; background: var(--ink); }
+.idcard__lines span:nth-child(2) { width: 75%; }
+.idcard__lines span:nth-child(3) { width: 50%; }
+.idcard__stamp {
+  position: absolute; right: -1.5rem; bottom: -2rem; display: grid; place-content: center; text-align: center;
+  width: 112px; height: 112px; border-radius: 50%; background: var(--red); color: #fff;
+  font-weight: 700; line-height: 1.1; transform: rotate(12deg); border: 3px solid #fff;
+}
+.idcard__stamp strong { font: 400 2rem var(--display); }
+
+/* 5. SERVICES */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 2rem; }
+.filter { font: 700 .95rem var(--body); padding: .5rem 1rem; border: 2px solid var(--ink); background: #fff; cursor: pointer; }
+.filter[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; align-items: start; }
+.card { border: 3px solid var(--ink); background: #fff; }
+.card h3 { padding: .6rem 1rem; font-size: 1.6rem; }
+.c-yellow h3 { background: var(--yellow); }
+.c-red h3 { background: var(--red); color: #fff; }
+.c-blue h3 { background: var(--blue); color: #fff; }
+.c-ink h3 { background: var(--ink); color: #fff; }
+.item { display: block; width: 100%; text-align: left; font: inherit; padding: .6rem 1rem; border: 0; border-top: 1px dashed #b5b5b5; background: none; cursor: pointer; }
+.item:hover { background: var(--soft); }
+
+/* 6. RUSH ID */
+.rush { background: var(--blue); color: #fff; padding: 4rem 0; }
+.rush__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.ticks { list-style: none; padding: 0; margin-top: 1.25rem; display: grid; gap: .4rem; }
+.ticks li::before { content: "\2713"; color: var(--yellow); font-weight: 700; margin-right: .6rem; }
+
+/* 7. ORDER FORM */
+#order { background: var(--soft); }
+.order__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+form { display: grid; gap: .5rem; }
+label { font-weight: 700; margin-top: .5rem; }
+input, select, textarea { font: inherit; padding: .7rem .8rem; border: 3px solid var(--ink); background: #fff; width: 100%; }
+form .btn { margin-top: 1rem; justify-self: start; }
+.status { min-height: 1.5rem; font-weight: 500; }
+
+/* 8. FOOTER */
+.site-footer { background: var(--ink); color: #fff; padding: 2.5rem 0; }
+.foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.site-footer a { text-decoration-color: var(--yellow); }
+
+/* 9. MOBILE - rules below only apply on screens 760px wide or smaller */
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.25rem; background: #fff; border-bottom: 5px solid var(--yellow); }
+  .nav.open { display: flex; }
+  .hero__grid, .rush__grid, .order__grid { grid-template-columns: 1fr; }
+  .idcard { margin-bottom: 2rem; }
+}
+
+/* People who turn off animations in their device settings get no smooth scrolling */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
